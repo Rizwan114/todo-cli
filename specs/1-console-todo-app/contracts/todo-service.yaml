@@ -1,0 +1,68 @@
+# API Contract: Todo Service Interface
+
+## Service Layer Interface
+
+### Methods
+
+#### add_todo(title: str, description: str = None) -> Todo
+- **Purpose**: Creates a new todo item
+- **Parameters**:
+  - title (str): Required title for the todo (1-200 characters)
+  - description (str, optional): Optional description (up to 1000 characters)
+- **Returns**: Todo object with all properties populated
+- **Validation**: Title must be valid, ID auto-generated
+- **Errors**: ValueError if title validation fails
+
+#### get_all_todos() -> List[Todo]
+- **Purpose**: Retrieves all existing todos
+- **Parameters**: None
+- **Returns**: List of all Todo objects, sorted by ID
+- **Behavior**: Returns empty list if no todos exist
+- **Errors**: None
+
+#### get_todo_by_id(todo_id: int) -> Todo
+- **Purpose**: Retrieves a specific todo by ID
+- **Parameters**:
+  - todo_id (int): The ID of the todo to retrieve (positive integer)
+- **Returns**: Todo object matching the ID
+- **Errors**: ValueError if todo with ID does not exist
+
+#### update_todo(todo_id: int, title: str = None, description: str = None) -> Todo
+- **Purpose**: Updates properties of an existing todo
+- **Parameters**:
+  - todo_id (int): The ID of the todo to update (positive integer)
+  - title (str, optional): New title if updating (1-200 characters)
+  - description (str, optional): New description if updating (up to 1000 characters)
+- **Returns**: Updated Todo object
+- **Errors**: ValueError if todo with ID does not exist or validation fails
+
+#### toggle_complete(todo_id: int, completed: bool) -> Todo
+- **Purpose**: Sets the completion status of a todo
+- **Parameters**:
+  - todo_id (int): The ID of the todo to update (positive integer)
+  - completed (bool): The new completion status
+- **Returns**: Updated Todo object with new completion status
+- **Errors**: ValueError if todo with ID does not exist
+
+#### delete_todo(todo_id: int) -> bool
+- **Purpose**: Removes a todo from the system
+- **Parameters**:
+  - todo_id (int): The ID of the todo to delete (positive integer)
+- **Returns**: True if deletion was successful, False if todo did not exist
+- **Errors**: None
+
+## Data Transfer Objects
+
+### Todo
+- **id** (int): Unique identifier
+- **title** (str): Todo title
+- **description** (str, nullable): Optional description
+- **completed** (bool): Completion status
+- **created_time** (datetime): Creation timestamp
+
+## Error Handling
+
+### Standard Error Responses
+- **ValueError**: For validation failures or invalid IDs
+- **Message Format**: Human-readable error message
+- **Behavior**: Operation cancelled, no state changes applied
